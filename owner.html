@@ -370,6 +370,17 @@ code.ip{display:inline-block;max-width:100%;vertical-align:middle;padding:4px 8p
 .act-more{padding:10px 4px 2px;text-align:center}
 .act-more .btn[hidden]{display:none}
 
+/* ---------- guests (overview card + guest list) ---------- */
+.ov-wide{grid-column:1/-1}
+.g-mini-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.g-mini-list .mini-row{padding:11px 6px}
+.g-mini-list .mini-row:nth-child(1),.g-mini-list .mini-row:nth-child(2){border-top:0}
+.g-mini .mini-main b{display:flex;align-items:center;gap:6px;min-width:0}
+.g-ip{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--muted);padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.g-av{--g1:#b7c4e4;--g2:#6d7ba3;color:#0b0f1c}
+.g-mini .icon-btn{width:32px;height:32px;border-radius:9px}
+.g-mini .mini-side{min-width:58px}
+
 /* ================= ADMIN STYLES (part 3: admins, data, modal, toasts, responsive) ================= */
 /* ---------- admins ---------- */
 .admins-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px;align-items:start}
@@ -486,6 +497,8 @@ code.ip{display:inline-block;max-width:100%;vertical-align:middle;padding:4px 8p
 }
 @media (max-width:980px){
   .ov-grid,.bans-grid,.admins-grid,.data-grid{grid-template-columns:minmax(0,1fr)}
+  .g-mini-list{grid-template-columns:minmax(0,1fr)}
+  .g-mini-list .mini-row:nth-child(2){border-top:1px solid rgba(255,255,255,.055)}
 }
 @media (max-width:900px){
   .ad-login{padding:12px 10px}
@@ -547,6 +560,8 @@ code.ip{display:inline-block;max-width:100%;vertical-align:middle;padding:4px 8p
   .ban-item{grid-template-columns:auto minmax(0,1fr);align-items:start}
   .ban-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left}
   .ban-acts{justify-content:flex-start}
+  .g-mini .mini-side{display:none}
+  .g-mini{padding:10px 4px}
 }
 @media (max-width:480px){
   .ad-main{padding:0 12px 34px}
@@ -598,7 +613,7 @@ code.ip{display:inline-block;max-width:100%;vertical-align:middle;padding:4px 8p
         <p>The master control room for the site — every player, every network, every ban, in one quiet place.</p>
       </div>
       <ul class="lg-feats">
-        <li><b>01</b><span><strong>Player registry</strong>Every account ever created, across every network</span></li>
+        <li><b>01</b><span><strong>Player registry</strong>Every account and guest IP seen, across every network</span></li>
         <li><b>02</b><span><strong>IP ban hammer</strong>Seconds, hours, years or permanent — with a full audit trail</span></li>
         <li><b>03</b><span><strong>Invite-only access</strong>Only authorized admins can enter this console</span></li>
       </ul>
@@ -644,6 +659,7 @@ code.ip{display:inline-block;max-width:100%;vertical-align:middle;padding:4px 8p
     <nav class="side-nav" id="sideNav">
       <button type="button" data-view="overview" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Overview</span></button>
       <button type="button" data-view="users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.7-3.2 3-5 6-5s5.3 1.8 6 5"/><path d="M16 5.3a3 3 0 0 1 0 5.6M17.5 14.8c1.8.6 3 2.2 3.5 4.7"/></svg><span>All Users</span><i class="nbadge soft" id="nbUsers">0</i></button>
+      <button type="button" data-view="guests"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.7 4.2 5.7 4.2 9s-1.4 6.3-4.2 9c-2.8-2.7-4.2-5.7-4.2-9S9.2 5.7 12 3z"/></svg><span>Guests</span><i class="nbadge soft" id="nbGuests">0</i></button>
       <button type="button" data-view="bans"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><span>IP Bans</span><i class="nbadge" id="nbBans" hidden>0</i></button>
       <button type="button" data-view="activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg><span>Activity Log</span></button>
       <button type="button" data-view="admins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.8-7 9.5-4.1-1.7-7-5.1-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg><span>Admins</span></button>
@@ -699,6 +715,10 @@ code.ip{display:inline-block;max-width:100%;vertical-align:middle;padding:4px 8p
             <div class="card-head"><div><span class="k">AUDIT</span><h3>Latest activity</h3></div><button type="button" class="link" data-goto="activity">Open log</button></div>
             <div id="ovRecentAct" class="mini-list"></div>
           </div>
+          <div class="card ov-wide">
+            <div class="card-head"><div><span class="k">VISITORS</span><h3>Website guests <i class="count" id="ovGuestCount">0</i></h3></div><button type="button" class="link" data-goto="guests">View all</button></div>
+            <div id="ovGuests" class="mini-list g-mini-list"></div>
+          </div>
         </div>
       </section>
 
@@ -731,6 +751,30 @@ code.ip{display:inline-block;max-width:100%;vertical-align:middle;padding:4px 8p
             <span id="usersEmptyS">When visitors create an account on the site, they show up here instantly.</span>
           </div>
           <div class="pager" id="usersPager"></div>
+        </div>
+      </section>
+
+      <!-- ===== GUESTS ===== -->
+      <section class="view" id="v-guests" data-view="guests" hidden>
+        <div class="toolbar card">
+          <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="gSearch" type="search" placeholder="Search guest IP or account…" aria-label="Search guests" spellcheck="false" autocomplete="off"></div>
+          <div class="seg" id="gFilter" role="group" aria-label="Filter guests">
+            <button type="button" data-f="all" class="on">All <i id="gCountAll">0</i></button>
+            <button type="button" data-f="active">Active</button>
+            <button type="button" data-f="banned">Banned</button>
+          </div>
+        </div>
+        <div class="card list-card">
+          <div class="u-row u-head">
+            <span>Guest</span><span>Network IP</span><span class="c-joined">First seen</span><span class="c-seen">Last seen</span><span class="c-logins num">Visits</span><span>Status</span><span class="right">Actions</span>
+          </div>
+          <div id="guestsList"></div>
+          <div id="guestsEmpty" class="empty" hidden>
+            <div class="empty-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.7 4.2 5.7 4.2 9s-1.4 6.3-4.2 9c-2.8-2.7-4.2-5.7-4.2-9S9.2 5.7 12 3z"/></svg></div>
+            <b id="guestsEmptyT">No guest visitors yet</b>
+            <span id="guestsEmptyS">Anyone who opens the site without signing in shows up here with their IP — ready to ban.</span>
+          </div>
+          <div class="pager" id="guestsPager"></div>
         </div>
       </section>
 
@@ -785,7 +829,7 @@ code.ip{display:inline-block;max-width:100%;vertical-align:middle;padding:4px 8p
               <li><b>Permanent</b><span>Never expires; only an admin can lift it.</span></li>
               <li><b>Auto-unlock</b><span>When a temporary ban runs out, the site unlocks the network by itself.</span></li>
             </ul>
-            <p class="mini warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8.5 15h-17z"/><path d="M12 10v4M12 16.5v.01"/></svg><span>A banned IP sees a “network banned” screen with the reason and live countdown instead of the login form.</span></p>
+            <p class="mini warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8.5 15h-17z"/><path d="M12 10v4M12 16.5v.01"/></svg><span>A banned IP sees a “network banned” screen with the reason and live countdown instead of the site — guests included.</span></p>
           </div>
         </div>
         <div class="card list-card">
@@ -912,16 +956,16 @@ code.ip{display:inline-block;max-width:100%;vertical-align:middle;padding:4px 8p
 'use strict';
 var D=document, W=window, rootEl=D.documentElement;
 var BUILTIN = [{"key":"akash","name":"Akash","role":"Owner","salt":"apx-admin-akash-2026-v1","hash":"c93431c424cac5f81efdc8c2e29907cf4f2eff99b64f10ba8c26d4cf349a1026"}];
-var KEYS={accounts:'ap_accounts_v1',bans:'ap_bans_v1',audit:'ap_audit_v1',admins:'ap_admins_v1',overrides:'ap_admin_overrides_v1',guard:'ap_admin_guard_v1',session:'ap_session_v1',fb:'ap_feedback_v1',cfg:'ap_cfg'};
+var KEYS={accounts:'ap_accounts_v1',bans:'ap_bans_v1',audit:'ap_audit_v1',admins:'ap_admins_v1',overrides:'ap_admin_overrides_v1',guard:'ap_admin_guard_v1',session:'ap_session_v1',fb:'ap_feedback_v1',cfg:'ap_cfg',guests:'ap_guests_v1'};
 var SKEY='ap_admin_session_v1';
 var SESSION_MS=4*3600*1000, LOCK_MS=60*1000, MAX_FAILS=5, AUDIT_MAX=500;
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var DUR={'30s':30e3,'1m':60e3,'5m':300e3,'1h':3600e3,'6h':21600e3,'24h':86400e3,'7d':7*864e5,'1y':365*864e5,'perm':0};
 var DUR_LABEL={'30s':'30 seconds','1m':'1 minute','5m':'5 minutes','1h':'1 hour','6h':'6 hours','24h':'24 hours','7d':'7 days','1y':'1 year','perm':'Permanent'};
 var DUR_UNIT={'s':1000,'m':60000,'h':3600000,'d':86400000,'y':31536000000};
-var VIEW_META={overview:{t:'Overview',k:'COMMAND CENTER'},users:{t:'All Users',k:'PLAYER REGISTRY'},bans:{t:'IP Bans',k:'ENFORCEMENT'},activity:{t:'Activity Log',k:'AUDIT TRAIL'},admins:{t:'Admins',k:'ACCESS CONTROL'},data:{t:'Data & Backup',k:'STORAGE'}};
+var VIEW_META={overview:{t:'Overview',k:'COMMAND CENTER'},users:{t:'All Users',k:'PLAYER REGISTRY'},guests:{t:'Guests',k:'GUEST VISITORS'},bans:{t:'IP Bans',k:'ENFORCEMENT'},activity:{t:'Activity Log',k:'AUDIT TRAIL'},admins:{t:'Admins',k:'ACCESS CONTROL'},data:{t:'Data & Backup',k:'STORAGE'}};
 var AV_PAIRS=[['#7bd5f0','#8a95ff'],['#f8e3bb','#d9a554'],['#ffb4c0','#e0506a'],['#8be8c0','#3fb8a0'],['#a9c9ff','#5c8df5'],['#ffd48a','#f08b4f'],['#d7b8ff','#8a6ff0']];
-var state={admin:null,view:'overview',users:[],userQ:'',userF:'all',userSort:'new',userPage:1,PAGE:10,banQ:'',banTab:'all',bfPreset:'1h',actCat:'all',actQ:'',actLimit:60,modal:null};
+var state={admin:null,view:'overview',users:[],guests:[],userQ:'',userF:'all',userSort:'new',userPage:1,guestQ:'',guestF:'all',guestPage:1,PAGE:10,banQ:'',banTab:'all',bfPreset:'1h',actCat:'all',actQ:'',actLimit:60,modal:null};
 var bc=null; try{ if('BroadcastChannel' in W) bc=new W.BroadcastChannel('apx_sync'); }catch(e){}
 
 /* ---------- tiny helpers ---------- */
@@ -1022,6 +1066,24 @@ function allUsers(){
         logins:Number(a.logins)||0, ua:String(a.ua||'')});
     });
   });
+  return out;
+}
+function loadGuests(){
+  var raw=jget(KEYS.guests,{}), out={};
+  if(!isObj(raw)) return out;
+  Object.keys(raw).forEach(function(k){
+    var g=raw[k]; if(!isObj(g)) return;
+    var gip=normalizeIP(g.ip||k);
+    if(!validIP(gip)) return;
+    var first=Number(g.first)||Number(g.last)||0, last=Number(g.last)||first;
+    out[gip]={ip:gip,first:first,last:last,visits:Math.max(1,Number(g.visits)||1),ua:String(g.ua||'').slice(0,180)};
+  });
+  return out;
+}
+function allGuests(){
+  var all=loadGuests(), out=[];
+  Object.keys(all).forEach(function(k){ out.push(all[k]); });
+  out.sort(function(a,b){ return (b.last||0)-(a.last||0); });
   return out;
 }
 function findUserBy(ip,key){ var l=state.users; for(var i=0;i<l.length;i++){ if(l[i].ip===ip && l[i].key===key) return l[i]; } return null; }
@@ -1315,12 +1377,12 @@ function bindShell(){
 function bindSync(){
   if(bc) bc.onmessage=function(e){
     var t=e.data&&e.data.type;
-    if(t==='accounts'||t==='bans'||t==='audit'||t==='admins'||t==='all') onExternalChange(t);
+    if(t==='accounts'||t==='guests'||t==='bans'||t==='audit'||t==='admins'||t==='all') onExternalChange(t);
   };
   W.addEventListener('storage',function(e){
     if(!e) return;
     if(e.key===KEYS.admins||e.key===KEYS.overrides) onExternalChange('admins');
-    else if(e.key===KEYS.accounts||e.key===KEYS.bans||e.key===KEYS.audit||e.key===null) onExternalChange('data');
+    else if(e.key===KEYS.accounts||e.key===KEYS.guests||e.key===KEYS.bans||e.key===KEYS.audit||e.key===null) onExternalChange('data');
   });
 }
 function onExternalChange(type){
@@ -1399,12 +1461,14 @@ function tickTimers(){
 function refreshView(){
   if(!state.admin) return;
   state.users=allUsers();
+  state.guests=allGuests();
   var now=Date.now(), bans=loadBans(), active=0;
   Object.keys(bans).forEach(function(k){ if(isActiveBan(bans[k],now)) active++; });
-  var nb=E('nbUsers'), nc=E('nbBans');
+  var nb=E('nbUsers'), nc=E('nbBans'), ng=E('nbGuests');
   if(nb) nb.textContent=num(state.users.length);
+  if(ng) ng.textContent=num(state.guests.length);
   if(nc){ nc.textContent=num(active); nc.hidden=active===0; }
-  renderOverview(); renderUsersView(); renderBansView(); renderActivityView(); renderAdminsView(); renderDataView();
+  renderOverview(); renderUsersView(); renderGuestsView(); renderBansView(); renderActivityView(); renderAdminsView(); renderDataView();
 }
 
 /* ================= OVERVIEW ================= */
@@ -1450,6 +1514,19 @@ function renderOverview(){
   }).join(''):'<div class="mini-empty">No accounts yet \u2014 new players will appear here as soon as they sign up.</div>';
   var ra=loadAudit().slice(0,5), raEl=E('ovRecentAct');
   if(raEl) raEl.innerHTML=ra.length?ra.map(actItemHtml).join(''):'<div class="mini-empty">No activity yet.</div>';
+
+  var guests=state.guests||[], namesByIp={};
+  users.forEach(function(u){ (namesByIp[u.ip]=namesByIp[u.ip]||[]).push(u.name); });
+  var og=E('ovGuestCount'); if(og) og.textContent=num(guests.length);
+  var guEl=E('ovGuests');
+  if(guEl) guEl.innerHTML=guests.length?guests.slice(0,6).map(function(g){
+    var b=bans[g.ip], act=isActiveBan(b,now), nm=namesByIp[g.ip]||[];
+    var sub=num(g.visits)+' visit'+(g.visits===1?'':'s')+' \u00B7 last seen '+fmtRel(g.last)+(nm.length?' \u00B7 Account: '+esc(nm.join(', ')):' \u00B7 No account');
+    var btn=act
+      ?'<button type="button" class="icon-btn green" data-act="unban" data-ip="'+esc(g.ip)+'" title="Lift ban on '+esc(g.ip)+'" aria-label="Lift ban on '+esc(g.ip)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>'
+      :'<button type="button" class="icon-btn red" data-act="ban" data-ip="'+esc(g.ip)+'" title="Ban guest IP '+esc(g.ip)+'" aria-label="Ban guest IP '+esc(g.ip)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></button>';
+    return '<div class="mini-row static g-mini"><span class="av g-av" aria-hidden="true">G</span><div class="mini-main"><b>Guest <code class="g-ip">'+esc(g.ip)+'</code></b><small>'+sub+'</small></div><div class="mini-side"><b>'+(act?'Banned':'Active')+'</b><small>'+fmtDate(g.last)+'</small></div>'+btn+'</div>';
+  }).join(''):'<div class="mini-empty">No guest visitors yet \u2014 anyone browsing the site without signing in will show up here with their IP and a ban button.</div>';
 }
 function bindOverview(){
   var f=E('quickBanForm'); if(!f) return;
@@ -1553,6 +1630,88 @@ function bindUsers(){
   });
 }
 
+/* ================= GUESTS (visitors browsing without signing in) ================= */
+function guestNamesByIp(){
+  var map={};
+  state.users.forEach(function(u){ (map[u.ip]=map[u.ip]||[]).push(u.name); });
+  return map;
+}
+function filteredGuests(){
+  var q=state.guestQ.trim().toLowerCase(), now=Date.now(), bans=loadBans(), names=guestNamesByIp();
+  var list=(state.guests||[]).slice();
+  if(state.guestF==='active') list=list.filter(function(g){ return !isActiveBan(bans[g.ip],now); });
+  else if(state.guestF==='banned') list=list.filter(function(g){ return isActiveBan(bans[g.ip],now); });
+  if(q) list=list.filter(function(g){
+    var hay=(g.ip+' '+(names[g.ip]||[]).join(' ')+' guest '+(g.ua||'')).toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+  list.sort(function(a,b){ return (b.last||0)-(a.last||0); });
+  return list;
+}
+function renderGuestsView(){
+  var now=Date.now(), bans=loadBans(), names=guestNamesByIp();
+  var totalAll=(state.guests||[]).length;
+  var ca=E('gCountAll'); if(ca) ca.textContent=num(totalAll);
+  qsa('#gFilter button[data-f]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-f')===state.guestF); });
+  var list=filteredGuests(), total=list.length, pages=Math.max(1,Math.ceil(total/state.PAGE));
+  if(state.guestPage>pages) state.guestPage=pages;
+  if(state.guestPage<1) state.guestPage=1;
+  var start=(state.guestPage-1)*state.PAGE, pageList=list.slice(start,start+state.PAGE);
+  var body=E('guestsList');
+  if(body) body.innerHTML=pageList.map(function(g){
+    var b=bans[g.ip], act=isActiveBan(b,now), nm=names[g.ip]||[];
+    var status=act?'<span class="st ban">Banned</span>':'<span class="st ok">Active</span>';
+    var acts=act
+      ?'<button type="button" class="icon-btn green" data-act="unban" data-ip="'+esc(g.ip)+'" title="Lift ban on '+esc(g.ip)+'" aria-label="Lift ban on '+esc(g.ip)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="icon-btn" data-act="ban" data-ip="'+esc(g.ip)+'" title="Change ban duration" aria-label="Change ban for '+esc(g.ip)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></button>'
+      :'<button type="button" class="icon-btn red" data-act="ban" data-ip="'+esc(g.ip)+'" title="Ban guest IP '+esc(g.ip)+'" aria-label="Ban guest IP '+esc(g.ip)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></button>';
+    return '<div class="u-row g-row" data-gip="'+esc(g.ip)+'">'
+      +'<div class="u-player"><span class="av g-av" aria-hidden="true">G</span><div class="u-nm"><b>Guest</b><small>'+(nm.length?'Account on this IP: '+esc(nm.join(', ')):'No account \u00B7 browsing as guest')+'</small></div></div>'
+      +'<div class="u-cell c-ip"><code class="ip" title="'+esc(g.ip)+'">'+esc(g.ip)+'</code></div>'
+      +'<div class="u-cell c-joined"><span class="u-date">'+fmtDate(g.first)+'</span><span class="u-sub">'+fmtTime(g.first)+'</span></div>'
+      +'<div class="u-cell c-seen"><span class="u-date">'+fmtRel(g.last)+'</span><span class="u-sub">'+fmtDate(g.last)+'</span></div>'
+      +'<div class="u-cell c-logins num"><span class="u-date">'+num(g.visits)+'</span></div>'
+      +'<div class="u-cell c-status">'+status+'</div>'
+      +'<div class="u-cell c-acts"><div class="u-acts">'+acts+'</div></div>'
+      +'</div>';
+  }).join('');
+  var empty=E('guestsEmpty');
+  if(empty){
+    empty.hidden=total>0;
+    var et=E('guestsEmptyT'), es=E('guestsEmptyS');
+    if(total===0 && totalAll>0){ if(et) et.textContent='No guests match'; if(es) es.textContent='Try a different search or filter.'; }
+    else if(total===0){ if(et) et.textContent='No guest visitors yet'; if(es) es.textContent='Anyone who opens the site without signing in shows up here with their IP \u2014 ready to ban.'; }
+  }
+  var pager=E('guestsPager');
+  if(pager){
+    if(total<=state.PAGE || total===0){ pager.innerHTML=''; }
+    else {
+      var from=start+1, to=Math.min(total,start+state.PAGE);
+      var btns=['<button type="button" class="pg-b" data-pg="prev"'+(state.guestPage<=1?' disabled':'')+' aria-label="Previous page">\u2039</button>'];
+      var win=[], k; for(k=1;k<=pages;k++){ if(pages<=7 || k===1 || k===pages || Math.abs(k-state.guestPage)<=1) win.push(k); }
+      var lastI=0;
+      win.forEach(function(n){
+        if(lastI && n-lastI>1) btns.push('<span class="pg-info">\u2026</span>');
+        btns.push('<button type="button" class="pg-b'+(n===state.guestPage?' on':'')+'" data-pg="'+n+'">'+n+'</button>');
+        lastI=n;
+      });
+      btns.push('<button type="button" class="pg-b" data-pg="next"'+(state.guestPage>=pages?' disabled':'')+' aria-label="Next page">\u203A</button>');
+      pager.innerHTML='<span class="pg-info">Showing '+num(from)+'\u2013'+num(to)+' of '+num(total)+' guest'+(total===1?'':'s')+'</span><div class="pg-btns">'+btns.join('')+'</div>';
+    }
+  }
+}
+function bindGuests(){
+  var s=E('gSearch'); if(s) s.addEventListener('input',function(){ state.guestQ=s.value||''; state.guestPage=1; refreshView(); });
+  var f=E('gFilter'); if(f) f.addEventListener('click',function(e){ var b=e.target.closest('button[data-f]'); if(!b) return; state.guestF=b.getAttribute('data-f'); state.guestPage=1; refreshView(); });
+  var pg=E('guestsPager'); if(pg) pg.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-pg]'); if(!b||b.disabled) return;
+    var v=b.getAttribute('data-pg'), pages=Math.max(1,Math.ceil(filteredGuests().length/state.PAGE));
+    if(v==='prev') state.guestPage=Math.max(1,state.guestPage-1);
+    else if(v==='next') state.guestPage=Math.min(pages,state.guestPage+1);
+    else { var n=parseInt(v,10); if(n>=1&&n<=pages) state.guestPage=n; }
+    refreshView();
+  });
+}
+
 /* ================= IP BANS ================= */
 function applyBan(ip,reason,ms){
   ip=normalizeIP(ip);
@@ -1642,6 +1801,7 @@ function renderBansView(){
   qsa('#bTabs button[data-t]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-t')===state.banTab); });
   var q=state.banQ.trim().toLowerCase();
   var perIp={}; state.users.forEach(function(u){ perIp[u.ip]=(perIp[u.ip]||0)+1; });
+  var guestIp=loadGuests();
   var list=all.map(function(k){ return bans[k]; }).filter(function(b){
     var act=isActiveBan(b,now);
     if(state.banTab==='active' && !act) return false;
@@ -1669,7 +1829,7 @@ function renderBansView(){
       :'<span class="ban-left over">Expired '+fmtRel(b.until)+'</span>';
     return '<div class="ban-item '+(act?'act':'exp')+'">'
       +'<div class="ban-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></div>'
-      +'<div class="ban-main"><div class="ban-ip"><code>'+esc(ip)+'</code>'+(act?(perm?'<span class="st ban">Permanent</span>':'<span class="st ban">Active</span>'):'<span class="st exp">Expired</span>')+(na?'<span class="st local">'+na+' account'+(na===1?'':'s')+'</span>':'<span class="st exp">No accounts</span>')+'</div>'
+      +'<div class="ban-main"><div class="ban-ip"><code>'+esc(ip)+'</code>'+(act?(perm?'<span class="st ban">Permanent</span>':'<span class="st ban">Active</span>'):'<span class="st exp">Expired</span>')+(na?'<span class="st local">'+na+' account'+(na===1?'':'s')+'</span>':(guestIp[ip]?'<span class="st local">Guest visitor</span>':'<span class="st exp">No accounts</span>'))+'</div>'
       +'<span class="ban-reason">'+esc(b.reason||'No reason provided')+'</span>'
       +'<span class="ban-meta">By <b>'+esc(b.by||'Admin')+'</b> \u00B7 '+fmtDT(b.at)+(perm?'':' \u00B7 expires '+fmtDT(b.until))+'</span></div>'
       +'<div class="ban-side">'+side+'<div class="ban-acts">'
@@ -1695,7 +1855,11 @@ function openBanModal(ip){
   ip=normalizeIP(ip);
   var now=Date.now(), b=loadBans()[ip], act=!!(b&&isActiveBan(b,now));
   var names=state.users.filter(function(u){ return u.ip===ip; }).map(function(u){ return u.name; });
-  var sub=names.length?('Account'+(names.length>1?'s':'')+' on this IP: '+esc(names.join(', '))):'No player accounts on this IP yet \u2014 the network will still be blocked at the gate.';
+  var guest=loadGuests()[ip];
+  var sub;
+  if(names.length) sub='Account'+(names.length>1?'s':'')+' on this IP: '+esc(names.join(', '))+(guest?' \u00B7 also seen as a guest':'');
+  else if(guest) sub='Guest visitor \u00B7 '+num(guest.visits)+' visit'+(guest.visits===1?'':'s')+' \u00B7 last seen '+fmtRel(guest.last)+' \u00B7 no account yet';
+  else sub='No player accounts or guest visits on this IP yet \u2014 the network will still be blocked on the site.';
   var alert=act?'<div class="m-alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><span>Already banned'+(Number(b.until)===0?' permanently':' ('+fmtLeft(b.until-now)+' left)')+(b.reason?' \u00B7 \u201C'+esc(b.reason)+'\u201D':'')+'. Applying a new ban replaces it.</span></div>':'';
   var html=mHead('IP BAN','Block a network')
     +'<div class="m-target"><span class="av" style="--g1:#ffb4c0;--g2:#e0506a">!</span><div><b>'+esc(ip||'No IP')+'</b><small>'+sub+'</small></div>'+(act?'<span class="st ban">Banned</span>':'')+'</div>'+alert
@@ -1743,6 +1907,7 @@ function openBanModal(ip){
 /* ================= ACTIVITY ================= */
 var ACT_META={
   account_created:{cat:'accounts',label:'New account',tone:'cyan',ic:'+'},
+  guest_seen:{cat:'accounts',label:'Guest visit',tone:'cyan',ic:'\u25CB'},
   signin_ok:{cat:'accounts',label:'Sign in',tone:'green',ic:'\u2192'},
   signin_fail:{cat:'accounts',label:'Failed sign-in',tone:'amber',ic:'!'},
   ban_set:{cat:'bans',label:'Ban applied',tone:'red',ic:'\u2298'},
@@ -1939,9 +2104,9 @@ function storageStats(){
   var acc=loadAccounts(), nUsers=countAccounts(acc), nNets=Object.keys(acc).length, bans=loadBans(), now=Date.now();
   var nB=Object.keys(bans).length, nAct=0;
   Object.keys(bans).forEach(function(k){ if(isActiveBan(bans[k],now)) nAct++; });
-  var fb=jget(KEYS.fb,[]), cfg=jget(KEYS.cfg,null), bytes=0;
-  [KEYS.accounts,KEYS.bans,KEYS.audit,KEYS.admins,KEYS.overrides,KEYS.fb,KEYS.cfg,KEYS.guard].forEach(function(k){ try{ var v=localStorage.getItem(k); if(v) bytes+=(v.length+k.length)*2; }catch(e){} });
-  return {users:nUsers,nets:nNets,bans:nB,activeBans:nAct,audit:loadAudit().length,admins:listAdmins().length,customAdmins:Object.keys(customAdmins()).length,feedback:Array.isArray(fb)?fb.length:0,hasCfg:!!cfg,bytes:bytes};
+  var fb=jget(KEYS.fb,[]), cfg=jget(KEYS.cfg,null), bytes=0, nGuests=Object.keys(loadGuests()).length;
+  [KEYS.accounts,KEYS.guests,KEYS.bans,KEYS.audit,KEYS.admins,KEYS.overrides,KEYS.fb,KEYS.cfg,KEYS.guard].forEach(function(k){ try{ var v=localStorage.getItem(k); if(v) bytes+=(v.length+k.length)*2; }catch(e){} });
+  return {users:nUsers,nets:nNets,guests:nGuests,bans:nB,activeBans:nAct,audit:loadAudit().length,admins:listAdmins().length,customAdmins:Object.keys(customAdmins()).length,feedback:Array.isArray(fb)?fb.length:0,hasCfg:!!cfg,bytes:bytes};
 }
 function fmtBytes(b){ if(b<1024) return b+' B'; if(b<1048576) return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(2)+' MB'; }
 function renderDataView(){
@@ -1958,6 +2123,7 @@ function renderDataView(){
       ['Admins',num(st.admins)+' total \u00B7 '+num(st.customAdmins)+' custom'],
       ['Feedback wall entries',num(st.feedback)],
       ['Site design settings',st.hasCfg?'Saved in this browser':'Defaults'],
+      ['Guest visitors',num(st.guests)+' unique IP'+(st.guests===1?'':'s')+' seen browsing as guest'],
       ['Console storage used',fmtBytes(st.bytes)]
     ];
     el.innerHTML=rows.map(function(r){ return '<div class="kv-row"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>'; }).join('');
@@ -1967,7 +2133,7 @@ function renderDataView(){
 function currentImpMode(){ var r=D.querySelector('input[name="impMode"]:checked'); return r?r.value:'merge'; }
 function buildBackup(){
   return {app:'akash-pluxury-admin',version:1,exportedAt:new Date().toISOString(),
-    accounts:loadAccounts(),bans:loadBans(),audit:loadAudit(),admins:customAdmins(),adminOverrides:overrides()};
+    accounts:loadAccounts(),guests:loadGuests(),bans:loadBans(),audit:loadAudit(),admins:customAdmins(),adminOverrides:overrides()};
 }
 function exportDownload(){
   if(!isOwner()){ toast('Only an owner can export backups','bad'); return; }
@@ -1998,9 +2164,10 @@ function copyBackup(){
 function parseImport(text){
   var obj; try{ obj=JSON.parse(String(text||'')); }catch(e){ return {ok:false,err:'That is not valid JSON.'}; }
   if(!isObj(obj)) return {ok:false,err:'Backup must be a JSON object.'};
-  var has=['accounts','bans','audit','admins','adminOverrides'].some(function(k){ return k in obj; });
+  var has=['accounts','guests','bans','audit','admins','adminOverrides'].some(function(k){ return k in obj; });
   if(!has) return {ok:false,err:'No accounts, bans, audit or admin data found in this JSON.'};
   if(('accounts' in obj) && !isObj(obj.accounts)) return {ok:false,err:'The "accounts" section is not valid.'};
+  if(('guests' in obj) && !isObj(obj.guests)) return {ok:false,err:'The "guests" section is not valid.'};
   if(('bans' in obj) && !isObj(obj.bans)) return {ok:false,err:'The "bans" section is not valid.'};
   if(('audit' in obj) && !Array.isArray(obj.audit)) return {ok:false,err:'The "audit" section is not valid.'};
   if(('admins' in obj) && !isObj(obj.admins)) return {ok:false,err:'The "admins" section is not valid.'};
@@ -2008,7 +2175,28 @@ function parseImport(text){
   return {ok:true,obj:obj};
 }
 function importApply(obj,mode){
-  var n={accounts:0,bans:0,audit:0,admins:0};
+  var n={accounts:0,guests:0,bans:0,audit:0,admins:0};
+  function cleanGuest(g,k){
+    if(!isObj(g)) return null;
+    var gip=normalizeIP(g.ip||k); if(!validIP(gip)) return null;
+    var first=Number(g.first)||Number(g.last)||Date.now(), last=Number(g.last)||first;
+    return {ip:gip,first:first,last:last,visits:Math.max(1,Number(g.visits)||1),ua:String(g.ua||'').slice(0,180)};
+  }
+  if(isObj(obj.guests)){
+    if(mode==='replace'){
+      var ng={}; Object.keys(obj.guests).forEach(function(k){ var g=cleanGuest(obj.guests[k],k); if(g) ng[g.ip]=g; });
+      jset(KEYS.guests,ng); n.guests=Object.keys(ng).length;
+    } else {
+      var cg=loadGuests();
+      Object.keys(obj.guests).forEach(function(k){
+        var g=cleanGuest(obj.guests[k],k); if(!g) return;
+        var ex=cg[g.ip];
+        if(!ex){ cg[g.ip]=g; n.guests++; }
+        else if((g.last||0)>(ex.last||0)) cg[g.ip]=g;
+      });
+      jset(KEYS.guests,cg);
+    }
+  }
   if(isObj(obj.accounts)){
     if(mode==='replace'){ jset(KEYS.accounts,obj.accounts); n.accounts=countAccounts(obj.accounts); }
     else {
@@ -2074,7 +2262,7 @@ function importApply(obj,mode){
       jset(KEYS.overrides,co);
     }
   }
-  logAudit('data_import','Backup imported ('+mode+') \u2014 '+n.accounts+' new accounts, '+n.bans+' bans, '+n.audit+' log entries, '+n.admins+' admins',{actor:state.admin.name,mode:mode,counts:n});
+  logAudit('data_import','Backup imported ('+mode+') \u2014 '+n.accounts+' new accounts, '+n.guests+' guest IPs, '+n.bans+' bans, '+n.audit+' log entries, '+n.admins+' admins',{actor:state.admin.name,mode:mode,counts:n});
   ping('all');
   revalidateSession();
   if(state.admin) refreshView();
@@ -2101,8 +2289,8 @@ function clearAuditLog(){
   toast('Activity log cleared','ok',2600);
 }
 function wipePlayerData(){
-  [KEYS.accounts,KEYS.bans,KEYS.audit,KEYS.session,KEYS.fb].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
-  logAudit('data_wipe','Wiped all player accounts, bans, feedback, sessions and logs',{actor:state.admin.name});
+  [KEYS.accounts,KEYS.guests,KEYS.bans,KEYS.audit,KEYS.session,KEYS.fb].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+  logAudit('data_wipe','Wiped all player accounts, guest visits, bans, feedback, sessions and logs',{actor:state.admin.name});
   ping('all'); closeModal(); refreshView();
   toast('All player data wiped','bad',3000);
 }
@@ -2111,8 +2299,8 @@ function doImportClick(){
   var res=parseImport(E('impText').value);
   if(!res.ok){ setImpMsg(res.err,true); return; }
   var obj=res.obj, mode=currentImpMode();
-  var cnt={accounts:countAccounts(obj.accounts),bans:isObj(obj.bans)?Object.keys(obj.bans).length:0,audit:Array.isArray(obj.audit)?obj.audit.length:0};
-  var lead='The backup contains <b>'+cnt.accounts+'</b> accounts, <b>'+cnt.bans+'</b> ban records and <b>'+cnt.audit+'</b> activity entries.'+(mode==='replace'?' This will overwrite existing accounts, bans, logs and admin settings with the backup versions.':' Existing records are kept; only missing accounts and newer bans are added.');
+  var cnt={accounts:countAccounts(obj.accounts),guests:isObj(obj.guests)?Object.keys(obj.guests).length:0,bans:isObj(obj.bans)?Object.keys(obj.bans).length:0,audit:Array.isArray(obj.audit)?obj.audit.length:0};
+  var lead='The backup contains <b>'+cnt.accounts+'</b> accounts, <b>'+cnt.guests+'</b> guest IPs, <b>'+cnt.bans+'</b> ban records and <b>'+cnt.audit+'</b> activity entries.'+(mode==='replace'?' This will overwrite existing accounts, guest visits, bans, logs and admin settings with the backup versions.':' Existing records are kept; only missing accounts, guest IPs and newer bans are added.');
   confirmModal({k:'IMPORT BACKUP',title:mode==='replace'?'Replace current data?':'Merge backup data?',lead:lead,label:mode==='replace'?'Replace & import':'Merge & import',tone:'danger',onGo:function(){
     closeModal();
     importApply(obj,mode);
@@ -2146,7 +2334,7 @@ function bindData(){
   var wb=E('wipeBtn');
   if(wb) wb.addEventListener('click',function(){
     if(!isOwner()) return;
-    confirmModal({k:'DANGER ZONE',title:'Wipe all player data?',lead:'This permanently deletes <b>'+num(countAccounts(loadAccounts()))+'</b> accounts, <b>'+num(Object.keys(loadBans()).length)+'</b> ban records, the saved session, feedback wall and the whole activity log stored in this browser. Admins and site design settings stay. Export a backup first.',label:'Wipe everything',tone:'danger',typed:'WIPE',onGo:wipePlayerData});
+    confirmModal({k:'DANGER ZONE',title:'Wipe all player data?',lead:'This permanently deletes <b>'+num(countAccounts(loadAccounts()))+'</b> accounts, <b>'+num(Object.keys(loadGuests()).length)+'</b> guest visitor records, <b>'+num(Object.keys(loadBans()).length)+'</b> ban records, the saved session, feedback wall and the whole activity log stored in this browser. Admins and site design settings stay. Export a backup first.',label:'Wipe everything',tone:'danger',typed:'WIPE',onGo:wipePlayerData});
   });
 }
 
@@ -2159,11 +2347,12 @@ W.AP_ADMIN={
   applyBan:applyBan,
   liftBan:liftBan,
   refresh:refreshView,
-  validIP:validIP
+  validIP:validIP,
+  loadGuests:loadGuests
 };
 function init(){
   bindShell();
-  bindOverview(); bindUsers(); bindBans(); bindActivity(); bindAdmins(); bindData(); bindSync();
+  bindOverview(); bindUsers(); bindGuests(); bindBans(); bindActivity(); bindAdmins(); bindData(); bindSync();
   tickClock(); setInterval(tickTimers,1000);
   var s=readSession();
   if(s){ state.admin=s; saveSession(s); enterApp(s,true); }
